@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            font-family: Arial, sans-serif;
+        }
+
+        .calc {
+            width: 320px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .screen {
+            width: 100%;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            color: white;
+            padding: 10px;
+            font-size: 28px;
+            text-align: right;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .equal {
+            grid-column: span 2;
+            background: #00c9ff;
+        }
+
+        .equal:hover {
+            background: #00a4d4;
+        }
+
+        .clear {
+            background: #ff4d4d;
+        }
+
+        .clear:hover {
+            background: #d93636;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <div class="screen" id="screen">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearScreen()">C</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button onclick="append('/')">÷</button>
+        <button onclick="append('*')">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('-')">−</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('.')">.</button>
+
+        <button onclick="append('0')">0</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+
+<script>
+    const screen = document.getElementById("screen");
+
+    function append(value) {
+        if (screen.innerText === "0") {
+            screen.innerText = value;
+        } else {
+            screen.innerText += value;
+        }
+    }
+
+    function clearScreen() {
+        screen.innerText = "0";
+    }
+
+    function deleteLast() {
+        screen.innerText = screen.innerText.slice(0, -1);
+        if (screen.innerText.length === 0) {
+            screen.innerText = "0";
+        }
+    }
+
+    function calculate() {
+        try {
+            screen.innerText = eval(screen.innerText);
+        } catch {
+            screen.innerText = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
